@@ -2,6 +2,8 @@
 # CUTA Invoice Generator 2026 - Easy Launcher for Mac/Linux
 # Double-click this file or run: ./run_cuta_invoice_generator.sh
 
+cd -- "$(dirname -- "$0")" || exit 1
+
 echo "================================================"
 echo "CUTA Invoice Generator 2026"
 echo "3% Increase on Membership Dues Only"
@@ -24,10 +26,10 @@ python3 --version
 echo ""
 
 # Check if required packages are installed
-python3 -c "import openpyxl" 2>/dev/null
+python3 -c "import openpyxl, reportlab" 2>/dev/null
 if [ $? -ne 0 ]; then
     echo "Installing required packages..."
-    pip3 install openpyxl reportlab
+    python3 -m pip install openpyxl reportlab || exit 1
     echo ""
 fi
 

@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0" || exit /b 1
 REM CUTA Invoice Generator 2026 - Easy Launcher for Windows
 REM Double-click this file to start the application
 
@@ -25,10 +26,11 @@ echo Python found!
 echo.
 
 REM Check if required packages are installed
-python -c "import openpyxl" >nul 2>&1
+python -c "import openpyxl, reportlab" >nul 2>&1
 if errorlevel 1 (
     echo Installing required packages...
-    pip install openpyxl reportlab
+    python -m pip install openpyxl reportlab
+    if errorlevel 1 exit /b 1
     echo.
 )
 
